@@ -3,6 +3,8 @@ import { useOutletContext } from 'react-router'
 import { SignedIn, SignedOut, User, UserAvatar, useThunderID } from '@thunderid/react'
 import ThunderMark from '../components/ThunderMark'
 import HeroCtas from '../components/HeroCtas'
+import ChangePasswordCard from '../components/ChangePasswordCard'
+import CenteredModal from '../components/CenteredModal'
 
 function greeting(name) {
   const h = new Date().getHours()
@@ -95,7 +97,7 @@ function ArrowIcon() {
   )
 }
 
-function HomeContent() {
+function HomeContent({ onChangeCredentials }) {
   const { getDecodedIdToken, organization } = useThunderID()
   const [token, setToken] = useState(null)
   const [now, setNow] = useState(Math.floor(Date.now() / 1000))
@@ -190,6 +192,12 @@ function HomeContent() {
                 </a>
               ))}
             </div>
+
+            <div className="home-account-actions">
+              <button type="button" className="btn-outline" onClick={onChangeCredentials}>
+                Change Credentials
+              </button>
+            </div>
           </main>
         )
       }}
@@ -199,6 +207,7 @@ function HomeContent() {
 
 export default function HomePage() {
   const { dark } = useOutletContext()
+  const [showChangePassword, setShowChangePassword] = useState(false)
 
   return (
     <>
@@ -246,8 +255,13 @@ export default function HomePage() {
 
       <SignedIn>
         <div className="home-shell">
-          <HomeContent />
+          <HomeContent onChangeCredentials={() => setShowChangePassword(true)} />
         </div>
+        {showChangePassword && (
+          <CenteredModal onClose={() => setShowChangePassword(false)}>
+            <ChangePasswordCard onSuccess={() => setShowChangePassword(false)} />
+          </CenteredModal>
+        )}
       </SignedIn>
     </>
   )

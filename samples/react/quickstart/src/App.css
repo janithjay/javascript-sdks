@@ -12,6 +12,9 @@
   --radius-card:      12px;
   --radius-btn:       8px;
   --transition:       0.2s ease;
+  --color-field-bg:     rgba(5, 33, 63, 0.03);
+  --color-field-border: rgba(5, 33, 63, 0.1);
+  --color-subtle:       rgba(5, 33, 63, 0.025);
 }
 
 [data-theme='dark'] {
@@ -22,6 +25,9 @@
   --color-muted:      rgba(224, 234, 255, 0.48);
   --color-navy:       #E0EAFF;
   --nav-bg:           rgba(8, 15, 28, 0.92);
+  --color-field-bg:     rgba(255, 255, 255, 0.05);
+  --color-field-border: rgba(255, 255, 255, 0.1);
+  --color-subtle:       rgba(255, 255, 255, 0.03);
 }
 
 /* ─── App shell ─────────────────────────────────────────────────── */
@@ -602,6 +608,95 @@
   opacity: 0.7;
   transition: opacity var(--transition);
   padding-top: 2px;
+}
+
+.home-account-actions {
+  padding-top: 32px;
+  margin-top: 32px;
+  border-top: 1px solid var(--color-border);
+}
+
+/* ─── Centered modal (Change Credentials popup) ──────────────────── */
+.centered-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 15, 30, 0.45);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 1000;
+}
+
+.centered-modal-content {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.centered-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-muted);
+  cursor: pointer;
+  z-index: 1;
+  transition: background var(--transition), color var(--transition);
+}
+
+.centered-modal-close:hover {
+  background: rgba(120, 140, 170, 0.14);
+  color: var(--color-text);
+}
+
+/* ─── Change password card ───────────────────────────────────────── */
+/* The --thunderid-* custom properties are the SDK's own theme tokens
+   (see @thunderid/javascript's createTheme): every primitive the
+   ChangeCredential component renders reads its colors via
+   var(--thunderid-color-...), so overriding them here re-skins it for
+   just this card, without touching its code or the app's global
+   ThemeProvider. Mapped from the app's own --color-* tokens, so it
+   follows the light/dark toggle automatically. */
+.change-password-card {
+  --thunderid-color-background-surface: var(--color-field-bg);
+  --thunderid-color-background-disabled: var(--color-subtle);
+  --thunderid-color-border: var(--color-field-border);
+  --thunderid-color-text-primary: var(--color-text);
+  --thunderid-color-text-secondary: var(--color-muted);
+  --thunderid-color-primary-main: var(--color-primary);
+  --thunderid-color-primary-contrastText: #ffffff;
+  --thunderid-color-error-main: #dc4444;
+  --thunderid-color-success-main: #10b981;
+  --thunderid-border-radius-small: 6px;
+  --thunderid-border-radius-medium: 8px;
+  --thunderid-border-radius-large: 16px;
+
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(5, 33, 63, 0.06);
+  padding: 28px;
+}
+
+[data-theme='dark'] .change-password-card {
+  --thunderid-color-error-main: #f87171;
+  background: linear-gradient(155deg, rgba(9, 20, 44, 0.98) 0%, rgba(4, 10, 24, 1) 100%);
+  border-color: rgba(255, 255, 255, 0.09);
+  box-shadow:
+    0 0 0 1px rgba(54, 136, 255, 0.07),
+    0 24px 48px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 /* ─── Nav back button ───────────────────────────────────────────── */
