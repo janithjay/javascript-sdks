@@ -5,7 +5,7 @@ import {describe, expect, it} from 'vitest';
 import describeUserAgent from '../describeUserAgent';
 
 describe('describeUserAgent', () => {
-  it.each<[string, string, {browser?: string; os?: string}]>([
+  it.each<[string, string, {browser?: string; device?: string; os?: string}]>([
     [
       'Chrome on macOS',
       'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36',
@@ -26,10 +26,20 @@ describe('describeUserAgent', () => {
       'Mozilla/5.0 (Android 14; Mobile; rv:131.0) Gecko/131.0 Firefox/131.0',
       {browser: 'Firefox', os: 'Android'},
     ],
+    [
+      'the Android SDK',
+      'ThunderID-Android/1.4.0 (Android 11; Redmi Note 8 Pro)',
+      {device: 'Redmi Note 8 Pro', os: 'Android'},
+    ],
+    ['the iOS SDK', 'ThunderID-iOS/1.4.0 (iOS 15.8; iPhone 7)', {device: 'iPhone 7', os: 'iOS'}],
+    ['a mobile SDK without a device', 'ThunderID-iOS/1.4.0 (iOS 15.8)', {device: undefined, os: 'iOS'}],
     ['an unrecognized client', 'curl/8.7.1', {browser: undefined, os: undefined}],
-  ])('recognizes %s', (_name: string, userAgent: string, expected: {browser?: string; os?: string}) => {
-    expect(describeUserAgent(userAgent)).toEqual(expected);
-  });
+  ])(
+    'recognizes %s',
+    (_name: string, userAgent: string, expected: {browser?: string; device?: string; os?: string}) => {
+      expect(describeUserAgent(userAgent)).toEqual(expected);
+    },
+  );
 
   it('returns nothing for a missing User-Agent', () => {
     expect(describeUserAgent(undefined)).toEqual({});

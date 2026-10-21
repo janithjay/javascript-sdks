@@ -179,12 +179,16 @@ const BaseActiveSessions: FC<BaseActiveSessionsProps> = ({
   const formatClock = (value: string): string =>
     new Date(value).toLocaleTimeString(currentLanguage, {timeStyle: 'short'});
 
-  const describeDevice = ({browser, os}: UserAgentDescription): string => {
-    if (browser && os) {
-      return t('user.sessions.device', {browser, os});
+  // A mobile SDK's session names no browser, so the application the user signed in to stands in for
+  // it, and the device for the operating system: "Quickstart on Redmi Note 8 Pro".
+  const describeDevice = (session: SSOSession, {browser, device, os}: UserAgentDescription): string => {
+    const client: string | undefined = browser ?? session.participants[0]?.appName;
+    const place: string | undefined = device ?? os;
+    if (client && place) {
+      return t('user.sessions.device', {browser: client, os: place});
     }
 
-    return browser ?? os ?? t('user.sessions.unknown_device');
+    return client ?? place ?? t('user.sessions.unknown_device');
   };
 
   const renderPlatformIcon = (kind: 'browser' | 'os', name?: string): ReactElement => {
@@ -254,7 +258,7 @@ const BaseActiveSessions: FC<BaseActiveSessionsProps> = ({
   const renderSession = (session: SSOSession): ReactElement => {
     const deviceId = `${idPrefix}-${session.id}`;
     const userAgent: UserAgentDescription = describeUserAgent(session.userAgent);
-    const device: string = describeDevice(userAgent);
+    const device: string = describeDevice(session, userAgent);
     const ip: string | undefined = session.lastActiveIp ?? session.creationIp;
 
     return (

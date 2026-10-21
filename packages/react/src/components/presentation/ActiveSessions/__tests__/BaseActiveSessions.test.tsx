@@ -52,6 +52,31 @@ describe('BaseActiveSessions', () => {
     );
   });
 
+  it('names a mobile SDK session by the application and the device', () => {
+    const mobile: SSOSession = {
+      ...sessions[1],
+      participants: [
+        {
+          appId: 'app-1',
+          appName: 'Quickstart',
+          firstJoinedAt: '2026-10-13T09:00:00Z',
+          lastActiveAt: '2026-10-13T09:05:00Z',
+        },
+      ],
+      userAgent: 'ThunderID-Android/1.4.0 (Android 11; Redmi Note 8 Pro)',
+    };
+
+    render(
+      <I18nProvider>
+        <ThemeProvider>
+          <BaseActiveSessions sessions={[sessions[0], mobile]} />
+        </ThemeProvider>
+      </I18nProvider>,
+    );
+
+    expect(screen.getByText('Quickstart on Redmi Note 8 Pro')).toBeTruthy();
+  });
+
   it('reports a confirmed revoke through its callbacks', () => {
     const onRevoke = vi.fn();
     const onRevokeOthers = vi.fn();
