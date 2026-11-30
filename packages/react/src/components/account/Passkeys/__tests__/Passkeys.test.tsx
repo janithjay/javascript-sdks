@@ -146,9 +146,7 @@ describe('Passkeys', () => {
     expect(await screen.findByText('Passkey added.')).toBeTruthy();
     expect(await screen.findByText('Work laptop')).toBeTruthy();
 
-    expect(JSON.parse(callsTo('POST', '/users/me/passkeys/register/start')[0].body as string)).toEqual({
-      relyingPartyId: window.location.hostname,
-    });
+    expect(callsTo('POST', '/users/me/passkeys/register/start')[0].body).toBeUndefined();
     expect(mockHandlePasskeyRegistration).toHaveBeenCalledWith(JSON.stringify({challenge: 'abc'}));
     expect(JSON.parse(callsTo('POST', '/users/me/passkeys/register/finish')[0].body as string)).toEqual({
       name: 'Work laptop',
@@ -159,7 +157,7 @@ describe('Passkeys', () => {
     expect(screen.queryByLabelText('Passkey name')).toBeNull();
   });
 
-  it('uses the relying party ID it is given, and saves without a name when naming is skipped', async () => {
+  it('saves without a name when naming is skipped', async () => {
     route('GET', '/users/me/passkeys', {body: {passkeys: []}, status: 200});
     route('POST', '/users/me/passkeys/register/start', {
       body: {publicKeyCredentialCreationOptions: {}, sessionToken: 'st'},
@@ -168,16 +166,13 @@ describe('Passkeys', () => {
     route('POST', '/users/me/passkeys/register/finish', {body: {id: 'new-cred'}, status: 201});
     mockHandlePasskeyRegistration.mockResolvedValue(JSON.stringify(CREDENTIAL));
 
-    renderWithProviders(<Passkeys relyingPartyId="example.com" />);
+    renderWithProviders(<Passkeys />);
 
     fireEvent.click(await screen.findByRole('button', {name: 'Add a passkey'}));
     fireEvent.click(screen.getByRole('button', {name: 'Continue'}));
     fireEvent.click(await screen.findByRole('button', {name: 'Skip'}));
 
     await screen.findByText('Passkey added.');
-    expect(JSON.parse(callsTo('POST', '/users/me/passkeys/register/start')[0].body as string)).toEqual({
-      relyingPartyId: 'example.com',
-    });
     expect(callsTo('POST', '/users/me/passkeys/register/finish')[0].body as string).not.toContain('"name"');
   });
 
@@ -261,6 +256,7 @@ describe('Passkeys', () => {
             {id: 'a', name: 'Work laptop'},
             {id: 'b', name: 'Phone'},
           ],
+          relyingPartyId: 'example.com',
         },
         status: 200,
       },
@@ -290,8 +286,35 @@ describe('Passkeys', () => {
     expect(await screen.findByText('Passkey removed.')).toBeTruthy();
     await waitFor(() => expect(screen.queryByText('Work laptop')).toBeNull());
     expect(callsTo('DELETE', '/users/me/passkeys/a')).toHaveLength(1);
-    expect(signalUnknownCredential).toHaveBeenCalledWith({credentialId: 'a', rpId: window.location.hostname});
+    expect(signalUnknownCredential).toHaveBeenCalledWith({credentialId: 'a', rpId: 'example.com'});
     expect(onRemove).toHaveBeenCalledWith('a');
+  });
+
+  it('tells no passkey provider when the server names no relying party', async () => {
+    route(
+      'GET',
+      '/users/me/passkeys',
+      {body: {passkeys: [{id: 'a', name: 'Work laptop'}, {id: 'b'}]}, status: 200},
+      {body: {passkeys: [{id: 'b'}]}, status: 200},
+    );
+    route('DELETE', '/users/me/passkeys/a', {status: 204});
+    const signalUnknownCredential: Mock = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(window.PublicKeyCredential, 'signalUnknownCredential', {
+      configurable: true,
+      value: signalUnknownCredential,
+    });
+
+    renderWithProviders(<Passkeys />);
+
+    await screen.findByText('Work laptop');
+    fireEvent.click(screen.getAllByRole('button', {name: 'Remove'})[0]);
+    fireEvent.click(
+      screen.getAllByRole('button', {name: 'Remove'}).find((button) => button.className.includes('confirm-remove'))!,
+    );
+
+    expect(await screen.findByText('Passkey removed.')).toBeTruthy();
+    expect(callsTo('DELETE', '/users/me/passkeys/a')).toHaveLength(1);
+    expect(signalUnknownCredential).not.toHaveBeenCalled();
   });
 
   it('clears the success message after five seconds', async () => {

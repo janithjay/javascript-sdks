@@ -205,18 +205,9 @@ settings:
 
 catalogs:
   default:
-    '@emotion/css':
-      specifier: 11.13.5
-      version: 11.13.5
-    '@floating-ui/react':
-      specifier: 0.27.12
-      version: 0.27.12
     '@playwright/test':
       specifier: 1.64.1
       version: 1.64.1
-    '@testing-library/react':
-      specifier: 16.3.0
-      version: 16.3.0
     '@thunderid/eslint-plugin':
       specifier: 1.0.1
       version: 1.0.1
@@ -232,84 +223,27 @@ catalogs:
     '@types/react-dom':
       specifier: 19.2.3
       version: 19.2.3
-    '@vitest/browser-playwright':
-      specifier: 4.1.11
-      version: 4.1.11
-    base64url:
-      specifier: 3.0.1
-      version: 3.0.1
-    buffer:
-      specifier: 6.0.3
-      version: 6.0.3
-    core-js:
-      specifier: 3.42.0
-      version: 3.42.0
-    cross-fetch:
-      specifier: 4.1.0
-      version: 4.1.0
-    dompurify:
-      specifier: 3.4.17
-      version: 3.4.17
     eslint:
       specifier: 9.39.4
       version: 9.39.4
-    fast-sha256:
-      specifier: 1.3.0
-      version: 1.3.0
-    jose:
-      specifier: 6.2.3
-      version: 6.2.3
-    jsdom:
-      specifier: 27.0.1
-      version: 27.0.1
-    memory-cache:
-      specifier: 0.2.0
-      version: 0.2.0
-    playwright:
-      specifier: 1.64.1
-      version: 1.64.1
     prettier:
       specifier: 3.6.2
       version: 3.6.2
-    process:
-      specifier: 0.11.10
-      version: 0.11.10
-    randombytes:
-      specifier: 2.1.0
-      version: 2.1.0
     react:
       specifier: 19.2.9
       version: 19.2.9
     react-dom:
       specifier: 19.2.9
       version: 19.2.9
-    react-router:
-      specifier: 7.18.2
-      version: 7.18.2
     rimraf:
       specifier: 6.1.3
       version: 6.1.3
-    rolldown:
-      specifier: 1.0.0-beta.45
-      version: 1.0.0-beta.45
-    secure-random-bytes:
-      specifier: 5.0.1
-      version: 5.0.1
-    stream-browserify:
-      specifier: 3.0.0
-      version: 3.0.0
     tslib:
       specifier: 2.8.1
       version: 2.8.1
     typescript:
       specifier: 5.9.3
       version: 5.9.3
-    uuid:
-      specifier: 11.1.1
-      version: 11.1.1
-    vitest:
-      specifier: 4.1.11
-      version: 4.1.11
 
 overrides:
   brace-expansion@1: 1.1.21
@@ -360,34 +294,34 @@ importers:
   packages/better-auth:
     devDependencies:
       '@thunderid/eslint-plugin':
-        specifier: 'catalog:'
+        specifier: 1.0.1
         version: 1.0.1(@typescript-eslint/utils@8.61.1(eslint@9.39.4(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3))(eslint@9.39.4(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3)(vitest@4.1.11)(vue-eslint-parser@10.4.1(eslint@9.39.4(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2))
       '@thunderid/prettier-config':
-        specifier: 'catalog:'
+        specifier: 1.0.1
         version: 1.0.1
       '@types/node':
-        specifier: 'catalog:'
+        specifier: 24.7.2
         version: 24.7.2
       better-auth:
         specifier: ^1.7.13
         version: 1.7.13(next@15.5.28(@babel/core@7.29.7(supports-color@10.2.2))(@playwright/test@1.64.1)(@types/node@24.7.2)(babel-plugin-macros@3.1.0)(react-dom@19.2.9(react@19.2.9))(react@19.2.9))(react-dom@19.2.9(react@19.2.9))(react@19.2.9)(vitest@4.1.11)(vue@3.5.43(typescript@5.9.3))
       eslint:
-        specifier: 'catalog:'
+        specifier: 9.39.4
         version: 9.39.4(jiti@2.7.0)(supports-color@10.2.2)
       prettier:
-        specifier: 'catalog:'
+        specifier: 3.6.2
         version: 3.6.2
       rimraf:
-        specifier: 'catalog:'
+        specifier: 6.1.3
         version: 6.1.3
       rolldown:
-        specifier: 'catalog:'
+        specifier: 1.0.0-beta.45
         version: 1.0.0-beta.45(@emnapi/core@1.10.0)(@emnapi/runtime@1.11.3)
       typescript:
-        specifier: 'catalog:'
+        specifier: 5.9.3
         version: 5.9.3
       vitest:
-        specifier: 'catalog:'
+        specifier: 4.1.11
         version: 4.1.11(@types/node@24.7.2)(@vitest/browser-playwright@4.1.11)(jsdom@27.0.1(supports-color@10.2.2))(vite@8.2.4(@types/node@24.7.2)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.48.0)(yaml@2.9.0))
 
   packages/browser:
@@ -396,68 +330,68 @@ importers:
         specifier: workspace:^
         version: link:../javascript
       base64url:
-        specifier: 'catalog:'
+        specifier: 3.0.1
         version: 3.0.1
       buffer:
-        specifier: 'catalog:'
+        specifier: 6.0.3
         version: 6.0.3
       core-js:
-        specifier: 'catalog:'
+        specifier: 3.42.0
         version: 3.42.0
       fast-sha256:
-        specifier: 'catalog:'
+        specifier: 1.3.0
         version: 1.3.0
       jose:
-        specifier: 'catalog:'
+        specifier: 6.2.3
         version: 6.2.3
       process:
-        specifier: 'catalog:'
+        specifier: 0.11.10
         version: 0.11.10
       randombytes:
-        specifier: 'catalog:'
+        specifier: 2.1.0
         version: 2.1.0
       stream-browserify:
-        specifier: 'catalog:'
+        specifier: 3.0.0
         version: 3.0.0
       tslib:
-        specifier: 'catalog:'
+        specifier: 2.8.1
         version: 2.8.1
     devDependencies:
       '@thunderid/eslint-plugin':
-        specifier: 'catalog:'
+        specifier: 1.0.1
         version: 1.0.1(@typescript-eslint/utils@8.61.1(eslint@9.39.4(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3))(eslint@9.39.4(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3)(vitest@4.1.11)(vue-eslint-parser@10.4.1(eslint@9.39.4(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2))
       '@thunderid/prettier-config':
-        specifier: 'catalog:'
+        specifier: 1.0.1
         version: 1.0.1
       '@types/node':
-        specifier: 'catalog:'
+        specifier: 24.7.2
         version: 24.7.2
       '@vitest/browser-playwright':
-        specifier: 'catalog:'
+        specifier: 4.1.11
         version: 4.1.11(playwright@1.64.1)(vite@8.2.4(@types/node@24.7.2)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.48.0)(yaml@2.9.0))(vitest@4.1.11)
       eslint:
-        specifier: 'catalog:'
+        specifier: 9.39.4
         version: 9.39.4(jiti@2.7.0)(supports-color@10.2.2)
       jsdom:
-        specifier: 'catalog:'
+        specifier: 27.0.1
         version: 27.0.1(supports-color@10.2.2)
       playwright:
-        specifier: 'catalog:'
+        specifier: 1.64.1
         version: 1.64.1
       prettier:
-        specifier: 'catalog:'
+        specifier: 3.6.2
         version: 3.6.2
       rimraf:
-        specifier: 'catalog:'
+        specifier: 6.1.3
         version: 6.1.3
       rolldown:
-        specifier: 'catalog:'
+        specifier: 1.0.0-beta.45
         version: 1.0.0-beta.45(@emnapi/core@1.10.0)(@emnapi/runtime@1.11.3)
       typescript:
-        specifier: 'catalog:'
+        specifier: 5.9.3
         version: 5.9.3
       vitest:
-        specifier: 'catalog:'
+        specifier: 4.1.11
         version: 4.1.11(@types/node@24.7.2)(@vitest/browser-playwright@4.1.11)(jsdom@27.0.1(supports-color@10.2.2))(vite@8.2.4(@types/node@24.7.2)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.48.0)(yaml@2.9.0))
 
   packages/express:
@@ -466,14 +400,14 @@ importers:
         specifier: workspace:^
         version: link:../node
       uuid:
-        specifier: 'catalog:'
+        specifier: 11.1.1
         version: 11.1.1
     devDependencies:
       '@thunderid/eslint-plugin':
-        specifier: 'catalog:'
+        specifier: 1.0.1
         version: 1.0.1(@typescript-eslint/utils@8.61.1(eslint@9.39.4(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3))(eslint@9.39.4(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3)(vitest@4.1.11)(vue-eslint-parser@10.4.1(eslint@9.39.4(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2))
       '@thunderid/prettier-config':
-        specifier: 'catalog:'
+        specifier: 1.0.1
         version: 1.0.1
       '@types/cookie-parser':
         specifier: ^1.4.8
@@ -485,62 +419,62 @@ importers:
         specifier: 22.15.3
         version: 22.15.3
       eslint:
-        specifier: 'catalog:'
+        specifier: 9.39.4
         version: 9.39.4(jiti@2.7.0)(supports-color@10.2.2)
       express:
         specifier: 5.2.1
         version: 5.2.1(supports-color@10.2.2)
       prettier:
-        specifier: 'catalog:'
+        specifier: 3.6.2
         version: 3.6.2
       rimraf:
-        specifier: 'catalog:'
+        specifier: 6.1.3
         version: 6.1.3
       rolldown:
-        specifier: 'catalog:'
+        specifier: 1.0.0-beta.45
         version: 1.0.0-beta.45(@emnapi/core@1.10.0)(@emnapi/runtime@1.11.3)
       typescript:
-        specifier: 'catalog:'
+        specifier: 5.9.3
         version: 5.9.3
       vitest:
-        specifier: 'catalog:'
+        specifier: 4.1.11
         version: 4.1.11(@types/node@22.15.3)(@vitest/browser-playwright@4.1.11)(jsdom@27.0.1(supports-color@10.2.2))(vite@8.2.4(@types/node@22.15.3)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.48.0)(yaml@2.9.0))
 
   packages/javascript:
     dependencies:
       jose:
-        specifier: 'catalog:'
+        specifier: 6.2.3
         version: 6.2.3
       tslib:
-        specifier: 'catalog:'
+        specifier: 2.8.1
         version: 2.8.1
     devDependencies:
       '@thunderid/eslint-plugin':
-        specifier: 'catalog:'
+        specifier: 1.0.1
         version: 1.0.1(@typescript-eslint/utils@8.61.1(eslint@9.39.4(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3))(eslint@9.39.4(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3)(vitest@4.1.11)(vue-eslint-parser@10.4.1(eslint@9.39.4(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2))
       '@thunderid/prettier-config':
-        specifier: 'catalog:'
+        specifier: 1.0.1
         version: 1.0.1
       '@types/node':
-        specifier: 'catalog:'
+        specifier: 24.7.2
         version: 24.7.2
       eslint:
-        specifier: 'catalog:'
+        specifier: 9.39.4
         version: 9.39.4(jiti@2.7.0)(supports-color@10.2.2)
       prettier:
-        specifier: 'catalog:'
+        specifier: 3.6.2
         version: 3.6.2
       rimraf:
-        specifier: 'catalog:'
+        specifier: 6.1.3
         version: 6.1.3
       rolldown:
-        specifier: 'catalog:'
+        specifier: 1.0.0-beta.45
         version: 1.0.0-beta.45(@emnapi/core@1.10.0)(@emnapi/runtime@1.11.3)
       typescript:
-        specifier: 'catalog:'
+        specifier: 5.9.3
         version: 5.9.3
       vitest:
-        specifier: 'catalog:'
+        specifier: 4.1.11
         version: 4.1.11(@types/node@24.7.2)(@vitest/browser-playwright@4.1.11)(jsdom@27.0.1(supports-color@10.2.2))(vite@8.2.4(@types/node@24.7.2)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.48.0)(yaml@2.9.0))
 
   packages/nextjs:
@@ -552,47 +486,47 @@ importers:
         specifier: workspace:^
         version: link:../react
       '@types/react':
-        specifier: 'catalog:'
+        specifier: 19.2.14
         version: 19.2.14
       jose:
-        specifier: 'catalog:'
+        specifier: 6.2.3
         version: 6.2.3
       tslib:
-        specifier: 'catalog:'
+        specifier: 2.8.1
         version: 2.8.1
     devDependencies:
       '@thunderid/eslint-plugin':
-        specifier: 'catalog:'
+        specifier: 1.0.1
         version: 1.0.1(@typescript-eslint/utils@8.61.1(eslint@9.39.4(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3))(eslint@9.39.4(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3)(vitest@4.1.11)(vue-eslint-parser@10.4.1(eslint@9.39.4(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2))
       '@thunderid/prettier-config':
-        specifier: 'catalog:'
+        specifier: 1.0.1
         version: 1.0.1
       '@types/node':
-        specifier: 'catalog:'
+        specifier: 24.7.2
         version: 24.7.2
       eslint:
-        specifier: 'catalog:'
+        specifier: 9.39.4
         version: 9.39.4(jiti@2.7.0)(supports-color@10.2.2)
       next:
         specifier: 15.5.28
         version: 15.5.28(@babel/core@7.29.7(supports-color@10.2.2))(@playwright/test@1.64.1)(@types/node@24.7.2)(babel-plugin-macros@3.1.0)(react-dom@19.2.9(react@19.2.9))(react@19.2.9)
       prettier:
-        specifier: 'catalog:'
+        specifier: 3.6.2
         version: 3.6.2
       react:
-        specifier: 'catalog:'
+        specifier: 19.2.9
         version: 19.2.9
       rimraf:
-        specifier: 'catalog:'
+        specifier: 6.1.3
         version: 6.1.3
       rolldown:
-        specifier: 'catalog:'
+        specifier: 1.0.0-beta.45
         version: 1.0.0-beta.45(@emnapi/core@1.10.0)(@emnapi/runtime@1.11.3)
       typescript:
-        specifier: 'catalog:'
+        specifier: 5.9.3
         version: 5.9.3
       vitest:
-        specifier: 'catalog:'
+        specifier: 4.1.11
         version: 4.1.11(@types/node@24.7.2)(@vitest/browser-playwright@4.1.11)(jsdom@27.0.1(supports-color@10.2.2))(vite@8.2.4(@types/node@24.7.2)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.48.0)(yaml@2.9.0))
 
   packages/node:
@@ -601,56 +535,56 @@ importers:
         specifier: workspace:^
         version: link:../javascript
       base64url:
-        specifier: 'catalog:'
+        specifier: 3.0.1
         version: 3.0.1
       cross-fetch:
-        specifier: 'catalog:'
+        specifier: 4.1.0
         version: 4.1.0
       fast-sha256:
-        specifier: 'catalog:'
+        specifier: 1.3.0
         version: 1.3.0
       jose:
-        specifier: 'catalog:'
+        specifier: 6.2.3
         version: 6.2.3
       memory-cache:
-        specifier: 'catalog:'
+        specifier: 0.2.0
         version: 0.2.0
       secure-random-bytes:
-        specifier: 'catalog:'
+        specifier: 5.0.1
         version: 5.0.1
       tslib:
-        specifier: 'catalog:'
+        specifier: 2.8.1
         version: 2.8.1
       uuid:
-        specifier: 'catalog:'
+        specifier: 11.1.1
         version: 11.1.1
     devDependencies:
       '@thunderid/eslint-plugin':
-        specifier: 'catalog:'
+        specifier: 1.0.1
         version: 1.0.1(@typescript-eslint/utils@8.61.1(eslint@9.39.4(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3))(eslint@9.39.4(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3)(vitest@4.1.11)(vue-eslint-parser@10.4.1(eslint@9.39.4(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2))
       '@thunderid/prettier-config':
-        specifier: 'catalog:'
+        specifier: 1.0.1
         version: 1.0.1
       '@types/node':
-        specifier: 'catalog:'
+        specifier: 24.7.2
         version: 24.7.2
       eslint:
-        specifier: 'catalog:'
+        specifier: 9.39.4
         version: 9.39.4(jiti@2.7.0)(supports-color@10.2.2)
       prettier:
-        specifier: 'catalog:'
+        specifier: 3.6.2
         version: 3.6.2
       rimraf:
-        specifier: 'catalog:'
+        specifier: 6.1.3
         version: 6.1.3
       rolldown:
-        specifier: 'catalog:'
+        specifier: 1.0.0-beta.45
         version: 1.0.0-beta.45(@emnapi/core@1.10.0)(@emnapi/runtime@1.11.3)
       typescript:
-        specifier: 'catalog:'
+        specifier: 5.9.3
         version: 5.9.3
       vitest:
-        specifier: 'catalog:'
+        specifier: 4.1.11
         version: 4.1.11(@types/node@24.7.2)(@vitest/browser-playwright@4.1.11)(jsdom@27.0.1(supports-color@10.2.2))(vite@8.2.4(@types/node@24.7.2)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.48.0)(yaml@2.9.0))
 
   packages/nuxt:
@@ -671,7 +605,7 @@ importers:
         specifier: 6.1.5
         version: 6.1.5
       jose:
-        specifier: 'catalog:'
+        specifier: 6.2.3
         version: 6.2.3
       vue:
         specifier: '>=3.5.0'
@@ -690,16 +624,16 @@ importers:
         specifier: 3.17.2
         version: 3.17.2(@playwright/test@1.64.1)(@types/node@24.7.2)(@vue/test-utils@2.4.6)(jiti@2.7.0)(jsdom@27.0.1(supports-color@10.2.2))(lightningcss@1.33.0)(magicast@0.5.4)(playwright-core@1.64.1)(terser@5.48.0)(typescript@5.9.3)(vitest@4.1.11)(yaml@2.9.0)
       '@thunderid/eslint-plugin':
-        specifier: 'catalog:'
+        specifier: 1.0.1
         version: 1.0.1(@typescript-eslint/utils@8.61.1(eslint@9.39.4(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3))(eslint@9.39.4(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3)(vitest@4.1.11)(vue-eslint-parser@10.4.1(eslint@9.39.4(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2))
       '@thunderid/prettier-config':
-        specifier: 'catalog:'
+        specifier: 1.0.1
         version: 1.0.1
       '@types/node':
-        specifier: 'catalog:'
+        specifier: 24.7.2
         version: 24.7.2
       eslint:
-        specifier: 'catalog:'
+        specifier: 9.39.4
         version: 9.39.4(jiti@2.7.0)(supports-color@10.2.2)
       h3:
         specifier: 1.15.11
@@ -708,187 +642,187 @@ importers:
         specifier: 3.21.11
         version: 3.21.11(@oxc-project/types@0.154.0)(@parcel/watcher@2.5.6)(@types/node@24.7.2)(@vue/compiler-sfc@3.5.43)(cac@6.7.14)(db0@0.3.4)(esbuild@0.28.1)(eslint@9.39.4(jiti@2.7.0)(supports-color@10.2.2))(ioredis@5.11.1(supports-color@10.2.2))(lightningcss@1.33.0)(magicast@0.5.4)(optionator@0.9.4)(rolldown@1.2.14)(rollup-plugin-visualizer@7.0.1(rolldown@1.2.14)(rollup@4.62.2))(rollup@4.62.2)(srvx@0.11.22)(supports-color@10.2.2)(terser@5.48.0)(typescript@5.9.3)(vite@8.2.4(@types/node@24.7.2)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.48.0)(yaml@2.9.0))(vue-tsc@3.3.13(typescript@5.9.3))(yaml@2.9.0)
       typescript:
-        specifier: 'catalog:'
+        specifier: 5.9.3
         version: 5.9.3
       vitest:
-        specifier: 'catalog:'
+        specifier: 4.1.11
         version: 4.1.11(@types/node@24.7.2)(@vitest/browser-playwright@4.1.11)(jsdom@27.0.1(supports-color@10.2.2))(vite@8.2.4(@types/node@24.7.2)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.48.0)(yaml@2.9.0))
 
   packages/react:
     dependencies:
       '@emotion/css':
-        specifier: 'catalog:'
+        specifier: 11.13.5
         version: 11.13.5(supports-color@10.2.2)
       '@floating-ui/react':
-        specifier: 'catalog:'
+        specifier: 0.27.12
         version: 0.27.12(react-dom@19.2.9(react@19.2.9))(react@19.2.9)
       '@thunderid/browser':
         specifier: workspace:^
         version: link:../browser
       dompurify:
-        specifier: 'catalog:'
+        specifier: 3.4.17
         version: 3.4.17
       tslib:
-        specifier: 'catalog:'
+        specifier: 2.8.1
         version: 2.8.1
     devDependencies:
       '@testing-library/react':
-        specifier: 'catalog:'
+        specifier: 16.3.0
         version: 16.3.0(@testing-library/dom@10.4.1)(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.9(react@19.2.9))(react@19.2.9)
       '@thunderid/eslint-plugin':
-        specifier: 'catalog:'
+        specifier: 1.0.1
         version: 1.0.1(@typescript-eslint/utils@8.61.1(eslint@9.39.4(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3))(eslint@9.39.4(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3)(vitest@4.1.11)(vue-eslint-parser@10.4.1(eslint@9.39.4(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2))
       '@thunderid/prettier-config':
-        specifier: 'catalog:'
+        specifier: 1.0.1
         version: 1.0.1
       '@types/node':
-        specifier: 'catalog:'
+        specifier: 24.7.2
         version: 24.7.2
       '@types/react':
-        specifier: 'catalog:'
+        specifier: 19.2.14
         version: 19.2.14
       '@types/react-dom':
-        specifier: 'catalog:'
+        specifier: 19.2.3
         version: 19.2.3(@types/react@19.2.14)
       '@vitest/browser-playwright':
-        specifier: 'catalog:'
+        specifier: 4.1.11
         version: 4.1.11(playwright@1.64.1)(vite@8.2.4(@types/node@24.7.2)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.48.0)(yaml@2.9.0))(vitest@4.1.11)
       eslint:
-        specifier: 'catalog:'
+        specifier: 9.39.4
         version: 9.39.4(jiti@2.7.0)(supports-color@10.2.2)
       prettier:
-        specifier: 'catalog:'
+        specifier: 3.6.2
         version: 3.6.2
       react:
-        specifier: 'catalog:'
+        specifier: 19.2.9
         version: 19.2.9
       react-dom:
-        specifier: 'catalog:'
+        specifier: 19.2.9
         version: 19.2.9(react@19.2.9)
       rimraf:
-        specifier: 'catalog:'
+        specifier: 6.1.3
         version: 6.1.3
       rolldown:
-        specifier: 'catalog:'
+        specifier: 1.0.0-beta.45
         version: 1.0.0-beta.45(@emnapi/core@1.10.0)(@emnapi/runtime@1.11.3)
       typescript:
-        specifier: 'catalog:'
+        specifier: 5.9.3
         version: 5.9.3
       vitest:
-        specifier: 'catalog:'
+        specifier: 4.1.11
         version: 4.1.11(@types/node@24.7.2)(@vitest/browser-playwright@4.1.11)(jsdom@27.0.1(supports-color@10.2.2))(vite@8.2.4(@types/node@24.7.2)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.48.0)(yaml@2.9.0))
 
   packages/react-router:
     dependencies:
       tslib:
-        specifier: 'catalog:'
+        specifier: 2.8.1
         version: 2.8.1
     devDependencies:
       '@playwright/test':
-        specifier: 'catalog:'
+        specifier: 1.64.1
         version: 1.64.1
       '@testing-library/react':
-        specifier: 'catalog:'
+        specifier: 16.3.0
         version: 16.3.0(@testing-library/dom@10.4.1)(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.9(react@19.2.9))(react@19.2.9)
       '@thunderid/browser':
         specifier: workspace:^
         version: link:../browser
       '@thunderid/eslint-plugin':
-        specifier: 'catalog:'
+        specifier: 1.0.1
         version: 1.0.1(@typescript-eslint/utils@8.61.1(eslint@9.39.4(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3))(eslint@9.39.4(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3)(vitest@4.1.11)(vue-eslint-parser@10.4.1(eslint@9.39.4(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2))
       '@thunderid/prettier-config':
-        specifier: 'catalog:'
+        specifier: 1.0.1
         version: 1.0.1
       '@thunderid/react':
         specifier: workspace:^
         version: link:../react
       '@types/node':
-        specifier: 'catalog:'
+        specifier: 24.7.2
         version: 24.7.2
       '@types/react':
-        specifier: 'catalog:'
+        specifier: 19.2.14
         version: 19.2.14
       '@vitest/browser-playwright':
-        specifier: 'catalog:'
+        specifier: 4.1.11
         version: 4.1.11(playwright@1.64.1)(vite@8.2.4(@types/node@24.7.2)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.48.0)(yaml@2.9.0))(vitest@4.1.11)
       eslint:
-        specifier: 'catalog:'
+        specifier: 9.39.4
         version: 9.39.4(jiti@2.7.0)(supports-color@10.2.2)
       prettier:
-        specifier: 'catalog:'
+        specifier: 3.6.2
         version: 3.6.2
       react:
-        specifier: 'catalog:'
+        specifier: 19.2.9
         version: 19.2.9
       react-dom:
-        specifier: 'catalog:'
+        specifier: 19.2.9
         version: 19.2.9(react@19.2.9)
       react-router:
-        specifier: 'catalog:'
+        specifier: 7.18.2
         version: 7.18.2(react-dom@19.2.9(react@19.2.9))(react@19.2.9)
       rimraf:
-        specifier: 'catalog:'
+        specifier: 6.1.3
         version: 6.1.3
       rolldown:
-        specifier: 'catalog:'
+        specifier: 1.0.0-beta.45
         version: 1.0.0-beta.45(@emnapi/core@1.10.0)(@emnapi/runtime@1.11.3)
       typescript:
-        specifier: 'catalog:'
+        specifier: 5.9.3
         version: 5.9.3
       vitest:
-        specifier: 'catalog:'
+        specifier: 4.1.11
         version: 4.1.11(@types/node@24.7.2)(@vitest/browser-playwright@4.1.11)(jsdom@27.0.1(supports-color@10.2.2))(vite@8.2.4(@types/node@24.7.2)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.48.0)(yaml@2.9.0))
 
   packages/tanstack-router:
     dependencies:
       tslib:
-        specifier: 'catalog:'
+        specifier: 2.8.1
         version: 2.8.1
     devDependencies:
       '@tanstack/react-router':
         specifier: 1.170.41
         version: 1.170.41(react-dom@19.2.9(react@19.2.9))(react@19.2.9)
       '@testing-library/react':
-        specifier: 'catalog:'
+        specifier: 16.3.0
         version: 16.3.0(@testing-library/dom@10.4.1)(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.9(react@19.2.9))(react@19.2.9)
       '@thunderid/eslint-plugin':
-        specifier: 'catalog:'
+        specifier: 1.0.1
         version: 1.0.1(@typescript-eslint/utils@8.61.1(eslint@9.39.4(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3))(eslint@9.39.4(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3)(vitest@4.1.11)(vue-eslint-parser@10.4.1(eslint@9.39.4(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2))
       '@thunderid/prettier-config':
-        specifier: 'catalog:'
+        specifier: 1.0.1
         version: 1.0.1
       '@thunderid/react':
         specifier: workspace:^
         version: link:../react
       '@types/node':
-        specifier: 'catalog:'
+        specifier: 24.7.2
         version: 24.7.2
       '@types/react':
-        specifier: 'catalog:'
+        specifier: 19.2.14
         version: 19.2.14
       '@vitest/browser-playwright':
-        specifier: 'catalog:'
+        specifier: 4.1.11
         version: 4.1.11(playwright@1.64.1)(vite@8.2.4(@types/node@24.7.2)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.48.0)(yaml@2.9.0))(vitest@4.1.11)
       eslint:
-        specifier: 'catalog:'
+        specifier: 9.39.4
         version: 9.39.4(jiti@2.7.0)(supports-color@10.2.2)
       prettier:
-        specifier: 'catalog:'
+        specifier: 3.6.2
         version: 3.6.2
       react:
-        specifier: 'catalog:'
+        specifier: 19.2.9
         version: 19.2.9
       rimraf:
-        specifier: 'catalog:'
+        specifier: 6.1.3
         version: 6.1.3
       rolldown:
-        specifier: 'catalog:'
+        specifier: 1.0.0-beta.45
         version: 1.0.0-beta.45(@emnapi/core@1.10.0)(@emnapi/runtime@1.11.3)
       typescript:
-        specifier: 'catalog:'
+        specifier: 5.9.3
         version: 5.9.3
       vitest:
-        specifier: 'catalog:'
+        specifier: 4.1.11
         version: 4.1.11(@types/node@24.7.2)(@vitest/browser-playwright@4.1.11)(jsdom@27.0.1(supports-color@10.2.2))(vite@8.2.4(@types/node@24.7.2)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.48.0)(yaml@2.9.0))
 
   packages/vue:
@@ -897,47 +831,47 @@ importers:
         specifier: workspace:^
         version: link:../browser
       dompurify:
-        specifier: 'catalog:'
+        specifier: 3.4.17
         version: 3.4.17
       tslib:
-        specifier: 'catalog:'
+        specifier: 2.8.1
         version: 2.8.1
       vue-router:
         specifier: '>=4.0.0'
         version: 5.1.0(@vue/compiler-sfc@3.5.43)(vite@8.2.4(@types/node@24.7.2)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.48.0)(yaml@2.9.0))(vue@3.5.43(typescript@5.9.3))
     devDependencies:
       '@thunderid/eslint-plugin':
-        specifier: 'catalog:'
+        specifier: 1.0.1
         version: 1.0.1(@typescript-eslint/utils@8.61.1(eslint@9.39.4(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3))(eslint@9.39.4(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3)(vitest@4.1.11)(vue-eslint-parser@10.4.1(eslint@9.39.4(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2))
       '@thunderid/prettier-config':
-        specifier: 'catalog:'
+        specifier: 1.0.1
         version: 1.0.1
       '@types/node':
-        specifier: 'catalog:'
+        specifier: 24.7.2
         version: 24.7.2
       '@vitest/browser-playwright':
-        specifier: 'catalog:'
+        specifier: 4.1.11
         version: 4.1.11(playwright@1.64.1)(vite@8.2.4(@types/node@24.7.2)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.48.0)(yaml@2.9.0))(vitest@4.1.11)
       '@vue/test-utils':
         specifier: 2.4.6
         version: 2.4.6
       eslint:
-        specifier: 'catalog:'
+        specifier: 9.39.4
         version: 9.39.4(jiti@2.7.0)(supports-color@10.2.2)
       prettier:
-        specifier: 'catalog:'
+        specifier: 3.6.2
         version: 3.6.2
       rimraf:
-        specifier: 'catalog:'
+        specifier: 6.1.3
         version: 6.1.3
       rolldown:
-        specifier: 'catalog:'
+        specifier: 1.0.0-beta.45
         version: 1.0.0-beta.45(@emnapi/core@1.10.0)(@emnapi/runtime@1.11.3)
       typescript:
-        specifier: 'catalog:'
+        specifier: 5.9.3
         version: 5.9.3
       vitest:
-        specifier: 'catalog:'
+        specifier: 4.1.11
         version: 4.1.11(@types/node@24.7.2)(@vitest/browser-playwright@4.1.11)(jsdom@27.0.1(supports-color@10.2.2))(vite@8.2.4(@types/node@24.7.2)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.48.0)(yaml@2.9.0))
       vue:
         specifier: 3.5.43
@@ -10506,7 +10440,7 @@ snapshots:
   '@types/body-parser@1.19.6':
     dependencies:
       '@types/connect': 3.4.38
-      '@types/node': 22.15.3
+      '@types/node': 24.7.2
 
   '@types/chai@5.2.3':
     dependencies:
@@ -10515,7 +10449,7 @@ snapshots:
 
   '@types/connect@3.4.38':
     dependencies:
-      '@types/node': 22.15.3
+      '@types/node': 24.7.2
 
   '@types/cookie-parser@1.4.10(@types/express@5.0.6)':
     dependencies:
@@ -10529,7 +10463,7 @@ snapshots:
 
   '@types/express-serve-static-core@5.1.1':
     dependencies:
-      '@types/node': 22.15.3
+      '@types/node': 24.7.2
       '@types/qs': 6.15.1
       '@types/range-parser': 1.2.7
       '@types/send': 1.2.1
@@ -10578,12 +10512,12 @@ snapshots:
 
   '@types/send@1.2.1':
     dependencies:
-      '@types/node': 22.15.3
+      '@types/node': 24.7.2
 
   '@types/serve-static@2.2.0':
     dependencies:
       '@types/http-errors': 2.0.5
-      '@types/node': 22.15.3
+      '@types/node': 24.7.2
 
   '@types/trusted-types@2.0.7':
     optional: true

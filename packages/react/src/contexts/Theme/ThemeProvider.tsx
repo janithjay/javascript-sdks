@@ -20,6 +20,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -30,6 +31,10 @@ import applyThemeToDOM from '../../utils/applyThemeToDOM';
 import buildThemeConfigFromFlowMeta from '../../utils/buildThemeConfigFromFlowMeta';
 import normalizeThemeConfig from '../../utils/normalizeThemeConfig';
 import FlowMetaContext, {FlowMetaContextValue} from '../FlowMeta/FlowMetaContext';
+
+// Writes to the document before the browser paints, so a page never shows the default theme before its own.
+// On a server render there is no paint, and useLayoutEffect would warn, so it falls back to useEffect.
+const useBeforePaintEffect: typeof useEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 export interface ThemeProviderProps {
   /**
@@ -114,7 +119,7 @@ const ThemeProvider: FC<PropsWithChildren<ThemeProviderProps>> = ({
   }
 
   // When mode is unset, sync the color scheme with the server default once flow meta loads.
-  useEffect(() => {
+  useBeforePaintEffect(() => {
     if (mode === undefined && flowMetaTheme?.defaultColorScheme) {
       setColorScheme(flowMetaTheme.defaultColorScheme);
     }
@@ -212,9 +217,9 @@ const ThemeProvider: FC<PropsWithChildren<ThemeProviderProps>> = ({
     [applyToRoot],
   );
 
-  useEffect(() => parentRoot?.claim(), [parentRoot]);
+  useBeforePaintEffect(() => parentRoot?.claim(), [parentRoot]);
 
-  useEffect(() => {
+  useBeforePaintEffect(() => {
     applied.current = {direction, theme};
     if (claims.current === 0) applyToRoot();
   }, [applyToRoot, direction, theme]);
