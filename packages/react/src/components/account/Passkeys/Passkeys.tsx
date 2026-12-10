@@ -56,12 +56,6 @@ export interface PasskeysProps
    * Called with a passkey's ID once it has been removed.
    */
   onRemove?: (passkeyId: string) => void;
-  /**
-   * The relying party ID to create passkeys for. Defaults to the page's host name. It must be the
-   * passkey relying party ID of the application, or the host (or a parent domain of the host) of one of
-   * its passkey origins.
-   */
-  relyingPartyId?: string;
 }
 
 /**
@@ -77,10 +71,11 @@ interface PendingPasskey {
  *
  * It lists the passkeys at `GET /users/me/passkeys`. Adding one starts at
  * `POST /users/me/passkeys/register/start` and asks the device to create the passkey, then saves it with
- * the name the user gives it at `POST /users/me/passkeys/register/finish`. Removing one, after a
- * confirmation, calls `DELETE /users/me/passkeys/{id}` and then tells the user's passkey provider through
- * the WebAuthn Signal API, where the browser supports it. Every request carries the access token the SDK
- * holds.
+ * the name the user gives it at `POST /users/me/passkeys/register/finish`. The server decides the relying
+ * party the passkey belongs to, from the application's sign-in flow, so the passkey signs the user in there.
+ * Removing one, after a confirmation, calls `DELETE /users/me/passkeys/{id}` and then tells the user's
+ * passkey provider through the WebAuthn Signal API, where the browser supports it. Every request carries the
+ * access token the SDK holds.
  *
  * @example
  * ```tsx
@@ -105,7 +100,6 @@ const Passkeys: FC<PasskeysProps> = ({
   onAdd = undefined,
   onRemove = undefined,
   preferences = undefined,
-  relyingPartyId = undefined,
   ...rest
 }: PasskeysProps) => {
   const {baseUrl, endpoints, preferences: contextPreferences} = useThunderID();
@@ -121,7 +115,6 @@ const Passkeys: FC<PasskeysProps> = ({
   const {t} = useTranslation(resolvedPreferences?.i18n);
 
   const url: string | undefined = resolveResourceEndpoint('usersMePasskeys', {endpoints});
-  const rpId: string = relyingPartyId ?? window.location.hostname;
   const supported: boolean = isWebAuthnSupported();
 
   const [actionErrorKey, setActionErrorKey] = useState<string | null>(null);
@@ -156,7 +149,7 @@ const Passkeys: FC<PasskeysProps> = ({
   const create: ResourceMutationResult<PendingPasskey, void> = useResourceMutation(
     async (_: void, fetcher: ApiFetcher): Promise<PendingPasskey> => {
       const {publicKeyCredentialCreationOptions, sessionToken}: PasskeyRegistrationStartResponse =
-        await startMePasskeyRegistration({baseUrl, fetcher, relyingPartyId: rpId, url});
+        await startMePasskeyRegistration({baseUrl, fetcher, url});
       const credential: PasskeyRegistrationCredential = JSON.parse(
         await handlePasskeyRegistration(JSON.stringify(publicKeyCredentialCreationOptions)),
       ) as PasskeyRegistrationCredential;
@@ -175,7 +168,10 @@ const Passkeys: FC<PasskeysProps> = ({
   const remove: ResourceMutationResult<void, string> = useResourceMutation(
     async (passkeyId: string, fetcher: ApiFetcher): Promise<void> => {
       await deleteMePasskey({baseUrl, fetcher, passkeyId, url});
-      await signalUnknownPasskey(rpId, passkeyId);
+      // The relying party the list was read for. Without one, the server never made passkeys here.
+      if (data?.relyingPartyId) {
+        await signalUnknownPasskey(data.relyingPartyId, passkeyId);
+      }
     },
     () => [PASSKEYS_QUERY_KEY],
   );

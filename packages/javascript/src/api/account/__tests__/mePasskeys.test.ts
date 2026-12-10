@@ -43,24 +43,16 @@ describe('self-service passkey API', (): void => {
     expect(init.method).toBe('GET');
   });
 
-  it('starts adding a passkey with the relying party ID', async (): Promise<void> => {
+  it('starts adding a passkey and leaves the relying party to the server', async (): Promise<void> => {
     const fetcher: Mock = respond(200, {publicKeyCredentialCreationOptions: {challenge: 'abc'}, sessionToken: 'st'});
 
-    const result = await startMePasskeyRegistration({baseUrl: BASE_URL, fetcher, relyingPartyId: 'localhost'});
+    const result = await startMePasskeyRegistration({baseUrl: BASE_URL, fetcher});
 
     expect(result.sessionToken).toBe('st');
     const [url, init] = lastCall(fetcher);
     expect(url).toBe(`${BASE_URL}/users/me/passkeys/register/start`);
     expect(init.method).toBe('POST');
-    expect(JSON.parse(init.body as string)).toEqual({relyingPartyId: 'localhost'});
-  });
-
-  it('leaves the relying party ID to the server when none is given', async (): Promise<void> => {
-    const fetcher: Mock = respond(200, {publicKeyCredentialCreationOptions: {}, sessionToken: 'st'});
-
-    await startMePasskeyRegistration({baseUrl: BASE_URL, fetcher});
-
-    expect(JSON.parse(lastCall(fetcher)[1].body as string)).toEqual({});
+    expect(init.body).toBeUndefined();
   });
 
   it('appends the register paths to an overridden collection URL', async (): Promise<void> => {

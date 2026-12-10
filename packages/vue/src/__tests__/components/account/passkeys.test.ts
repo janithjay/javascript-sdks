@@ -128,7 +128,7 @@ describe('Passkeys', () => {
     route('POST', '/users/me/passkeys/register/finish', {body: {id: 'new-cred', name: 'Work laptop'}, status: 201});
     mockHandlePasskeyRegistration.mockResolvedValue(JSON.stringify(CREDENTIAL));
 
-    const wrapper = mountPasskeys({relyingPartyId: 'example.com'});
+    const wrapper = mountPasskeys();
     await flushPromises();
 
     await buttonByText(wrapper, 'Add a passkey')!.trigger('click');
@@ -141,9 +141,7 @@ describe('Passkeys', () => {
     await typeName('  Work laptop  ');
     await clickDialogButton(translate('user.passkeys.add.save'));
 
-    expect(JSON.parse(callsTo('POST', '/users/me/passkeys/register/start')[0].body as string)).toEqual({
-      relyingPartyId: 'example.com',
-    });
+    expect(callsTo('POST', '/users/me/passkeys/register/start')[0].body).toBeUndefined();
     expect(mockHandlePasskeyRegistration).toHaveBeenCalledWith(JSON.stringify({challenge: 'abc'}));
     expect(JSON.parse(callsTo('POST', '/users/me/passkeys/register/finish')[0].body as string)).toEqual({
       name: 'Work laptop',
@@ -235,6 +233,7 @@ describe('Passkeys', () => {
             {id: 'a', name: 'Work laptop'},
             {id: 'b', name: 'Phone'},
           ],
+          relyingPartyId: 'example.com',
         },
         status: 200,
       },
@@ -262,11 +261,36 @@ describe('Passkeys', () => {
     await flushPromises();
 
     expect(callsTo('DELETE', '/users/me/passkeys/a')).toHaveLength(1);
-    expect(signalUnknownCredential).toHaveBeenCalledWith({credentialId: 'a', rpId: window.location.hostname});
+    expect(signalUnknownCredential).toHaveBeenCalledWith({credentialId: 'a', rpId: 'example.com'});
     expect(wrapper.emitted('remove')?.[0]).toEqual(['a']);
     expect(wrapper.text()).toContain(translate('user.passkeys.remove.success'));
     expect(wrapper.findAll('.thunderid-passkeys__name').map((node) => node.text())).toEqual(['Phone']);
   });
+  it('tells no passkey provider when the server names no relying party', async () => {
+    route(
+      'GET',
+      '/users/me/passkeys',
+      {body: {passkeys: [{id: 'a', name: 'Work laptop'}, {id: 'b'}]}, status: 200},
+      {body: {passkeys: [{id: 'b'}]}, status: 200},
+    );
+    route('DELETE', '/users/me/passkeys/a', {status: 204});
+    const signalUnknownCredential: Mock = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(window.PublicKeyCredential, 'signalUnknownCredential', {
+      configurable: true,
+      value: signalUnknownCredential,
+    });
+
+    const wrapper = mountPasskeys();
+    await flushPromises();
+
+    await wrapper.findAll('.thunderid-passkeys__remove')[0].trigger('click');
+    dialog()!.querySelector<HTMLButtonElement>('.thunderid-passkeys__confirm-remove')!.click();
+    await flushPromises();
+
+    expect(callsTo('DELETE', '/users/me/passkeys/a')).toHaveLength(1);
+    expect(signalUnknownCredential).not.toHaveBeenCalled();
+  });
+
 
   it('clears the success message after five seconds', async () => {
     vi.useFakeTimers({shouldAdvanceTime: true});

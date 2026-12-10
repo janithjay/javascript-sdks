@@ -20,6 +20,11 @@ export interface Passkey {
  */
 export interface PasskeyListResponse {
   passkeys: Passkey[];
+  /**
+   * The relying party the passkeys belong to, which the server takes from the sign-in flow of the
+   * application the token was issued to. Absent when that flow has no passkey step.
+   */
+  relyingPartyId?: string;
 }
 
 /**

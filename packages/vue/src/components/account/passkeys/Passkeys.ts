@@ -60,7 +60,6 @@ type PasskeysProps = Readonly<{
   className: string;
   description?: string;
   preferences?: Preferences;
-  relyingPartyId?: string;
   title?: string;
 }>;
 
@@ -69,8 +68,9 @@ type PasskeysProps = Readonly<{
  *
  * It lists the passkeys at `GET /users/me/passkeys`. Adding one starts at
  * `POST /users/me/passkeys/register/start` and asks the device to create the passkey, then saves it with
- * the name the user gives it at `POST /users/me/passkeys/register/finish`. Removing one, after a
- * confirmation, calls `DELETE /users/me/passkeys/{id}` and then tells the user's passkey provider through
+ * the name the user gives it at `POST /users/me/passkeys/register/finish`. The server decides the relying
+ * party the passkey belongs to, from the application's sign-in flow, so the passkey signs the user in there.
+ * Removing one, after a confirmation, calls `DELETE /users/me/passkeys/{id}` and then tells the user's passkey provider through
  * the WebAuthn Signal API, where the browser supports it. Emits `add` with the new passkey and `remove`
  * with the removed passkey's ID. Pass a default scoped slot to replace the built-in UI while keeping the
  * data loading and actions.
@@ -91,12 +91,6 @@ const Passkeys: Component = defineComponent({
     description: {default: undefined, type: String},
     /** Component-level preferences to override global preferences. */
     preferences: {default: undefined, type: Object as PropType<Preferences>},
-    /**
-     * The relying party ID to create passkeys for. Defaults to the page's host name. It must be the
-     * passkey relying party ID of the application, or the host (or a parent domain of the host) of one
-     * of its passkey origins.
-     */
-    relyingPartyId: {default: undefined, type: String},
     /** Overrides the default "Passkeys" heading. Pass an empty string to omit it. */
     title: {default: undefined, type: String},
   },
@@ -115,7 +109,6 @@ const Passkeys: Component = defineComponent({
     }));
 
     const url: string | undefined = resolveResourceEndpoint('usersMePasskeys', {endpoints});
-    const rpId: ComputedRef<string> = computed(() => props.relyingPartyId ?? window.location.hostname);
     const supported: boolean = isWebAuthnSupported();
 
     const actionErrorKey: Ref<string | null> = ref(null);
@@ -157,7 +150,7 @@ const Passkeys: Component = defineComponent({
     const create: ResourceMutationResult<PendingPasskey, void> = useResourceMutation(
       async (_: void, fetcher: ApiFetcher): Promise<PendingPasskey> => {
         const {publicKeyCredentialCreationOptions, sessionToken}: PasskeyRegistrationStartResponse =
-          await startMePasskeyRegistration({baseUrl, fetcher, relyingPartyId: rpId.value, url});
+          await startMePasskeyRegistration({baseUrl, fetcher, url});
         const credential: PasskeyRegistrationCredential = JSON.parse(
           await handlePasskeyRegistration(JSON.stringify(publicKeyCredentialCreationOptions)),
         ) as PasskeyRegistrationCredential;
@@ -176,7 +169,11 @@ const Passkeys: Component = defineComponent({
     const remove: ResourceMutationResult<void, string> = useResourceMutation(
       async (passkeyId: string, fetcher: ApiFetcher): Promise<void> => {
         await deleteMePasskey({baseUrl, fetcher, passkeyId, url});
-        await signalUnknownPasskey(rpId.value, passkeyId);
+        // The relying party the list was read for. Without one, the server never made passkeys here.
+        const relyingPartyId: string | undefined = data.value?.relyingPartyId;
+        if (relyingPartyId) {
+          await signalUnknownPasskey(relyingPartyId, passkeyId);
+        }
       },
       () => [PASSKEYS_QUERY_KEY],
     );
